@@ -1,6 +1,8 @@
-# Blockchain Technologies 1 - Assignment 1
+﻿# Blockchain Technologies 1 - Assignment 1
 
 Warning: this is a learning project only. The code is simplified and has not been audited. Never use it for real data or real money.
+
+Machine-generated files: none.
 
 ## Structure
 
@@ -44,3 +46,4 @@ python -m unittest test_blockchain.py -v
 - No network between clients, only one local JSON file.
 - No lock if two windows press Mine at the exact same moment.
 - Low fixed difficulty (`00`).
+
