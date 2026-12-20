@@ -6,6 +6,8 @@ Machine-generated files: none.
 
 ## Structure
 
+All modules, classes, and functions were written manually without AI-generated code, so no names carry `_generated` or `_artificial` suffixes.
+
 - `sha256.py` - SHA-256 hash function written from scratch (no crypto libraries) and avalanche effect check.
 - `merkle.py` - Merkle tree root, Merkle proof generation and proof check. Imports `sha256.py`.
 - `blockchain.py` - blocks, genesis block, shared `chain.json` file, Proof of Work mining (`00`), and chain verification.
