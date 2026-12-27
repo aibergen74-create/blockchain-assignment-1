@@ -1,0 +1,9 @@
+wallet.json
+wallet_*.json
+*_wallet.json
+chain.json
+chain_pos.json
+attack_*.json
+__pycache__/
+*.pyc
+*.pyo
