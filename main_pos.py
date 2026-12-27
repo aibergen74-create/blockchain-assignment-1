@@ -1,3 +1,4 @@
+# Automatically written code in this module (va_ display functions): Antigravity (Gemini)
 import sys
 from wallet import (
     DEFAULT_WALLET,
@@ -268,6 +269,66 @@ def handle_create_block(data, chain_path, wallet_path):
     print(f"  Block hash:   {block['hash']}")
 
 
+def va_next_validator_line(data):  # assistant
+    try:  # assistant
+        next_idx, chosen, _ = next_validator_info(data)  # assistant
+        names = data.get("names", {})  # assistant
+        return f"Next validator (#{next_idx}): {fmt_account(chosen, names)}"  # assistant
+    except (ValueError, KeyError, TypeError) as err:  # assistant
+        return f"Next validator: unavailable ({err})"  # assistant
+
+
+def va_print_block_detail(b, names):  # assistant
+    print(f"\nBlock #{b['index']} ({b['timestamp']})  validator: {fmt_account(b['validator'], names)}")  # assistant
+    print(f"  prev:   {b['prev_hash']}")  # assistant
+    print(f"  merkle: {b['merkle_root']}")  # assistant
+    print(f"  hash:   {b['hash']}")  # assistant
+    sig = b.get("signature", "")  # assistant
+    print(f"  sig:    {sig[:24] + '...' if len(sig) > 24 else (sig or '(none)')}")  # assistant
+    for tx in b["transactions"]:  # assistant
+        outs = ", ".join(  # assistant
+            f"{fmt_account(o['address'], names)}: {o['amount']}{' (locked)' if o.get('locked') else ''}"  # assistant
+            for o in tx["outputs"]  # assistant
+        )  # assistant
+        print(f"  tx {tx['id'][:12]} [{tx['type']}] -> {outs}  ({tx['note']})")  # assistant
+
+
+def va_show_blocks(data):  # assistant
+    blocks = data.get("blocks", [])  # assistant
+    names = data.get("names", {})  # assistant
+    raw = input(f"Block number 0..{len(blocks) - 1} (or Enter for all): ").strip()  # assistant
+    if raw == "":  # assistant
+        for b in blocks:  # assistant
+            va_print_block_detail(b, names)  # assistant
+    else:  # assistant
+        try:  # assistant
+            idx = int(raw)  # assistant
+            if idx < 0 or idx >= len(blocks):  # assistant
+                raise IndexError("out of range")  # assistant
+            va_print_block_detail(blocks[idx], names)  # assistant
+        except (ValueError, IndexError):  # assistant
+            print("Invalid block number.")  # assistant
+    print("\nView: virtual assistant")  # assistant
+
+
+def va_verify_chain_screen(default_path):  # assistant
+    target = input(f"Chain file to verify (Enter for {default_path}): ").strip() or default_path  # assistant
+    try:  # assistant
+        loaded = load_chain(target)  # assistant
+    except (OSError, ValueError) as err:  # assistant
+        print(f"Verification error: failed to load {target} ({err})")  # assistant
+        print("\nView: virtual assistant")  # assistant
+        return  # assistant
+    if loaded is None:  # assistant
+        print(f"File not found: {target}")  # assistant
+        print("\nView: virtual assistant")  # assistant
+        return  # assistant
+    ok, msg = verify_chain(loaded.get("blocks", []))  # assistant
+    status = "VALID" if ok else "INVALID"  # assistant
+    print(f"[{status}] {target}: {msg}")  # assistant
+    print("\nView: virtual assistant")  # assistant
+
+
 def show_blocks(data):
     names = data.get("names", {})
     for b in data["blocks"]:
@@ -328,15 +389,13 @@ def main():
 
     while True:
         data = load_chain(chain_path)
-        next_idx, chosen, _ = next_validator_info(data)
-        names = data.get("names", {})
 
         print(f"\n=== My PoS Blockchain ===  author: Aibergen Amanzhol")
         print(
             f"Chain: {chain_path}  Wallet: {wallet_path}  "
             f"Blocks: {len(data['blocks'])}  Waiting: {len(data['waiting'])}"
         )
-        print(f"Next validator (#{next_idx}): {fmt_account(chosen, names)}")
+        print(va_next_validator_line(data))  # assistant
         print("1. Create account (with 100-coin faucet)")
         print("2. Show accounts, balances and history")
         print("3. Send coins")
@@ -347,7 +406,7 @@ def main():
         print("8. Explorer: show blocks and details")
         print("9. Explorer: search transaction by ID")
         print("0. Exit")
-        print("View: own work")
+        print("View: virtual assistant")  # assistant
 
         choice = input("> ").strip()
         data = load_chain(chain_path)
@@ -374,10 +433,9 @@ def main():
         elif choice == "6":
             handle_create_block(data, chain_path, wallet_path)
         elif choice == "7":
-            ok, msg = verify_chain(data["blocks"])
-            print(msg)
+            va_verify_chain_screen(chain_path)  # assistant
         elif choice == "8":
-            show_blocks(data)
+            va_show_blocks(data)  # assistant
         elif choice == "9":
             search_transaction(data)
         elif choice == "0":
